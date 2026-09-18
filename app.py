@@ -44,6 +44,9 @@ def get_styles() -> Response:
     return jsonify({"styles": styles})
 
 if __name__ == "__main__":
+    import sys
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     port: int = int(os.environ.get("PORT", 8080))
-    print(f"🚀 ArtStyle Studio running at: http://localhost:{port}")
-    app.run(host="0.0.0.0", port=port, debug=True)
+    print(f"[*] ArtStyle Studio running at: http://localhost:{port}")
+    app.run(host="0.0.0.0", port=port, debug=False)
