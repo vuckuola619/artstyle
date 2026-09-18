@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; background: #000; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="thumbCanvas"></canvas>
+  <script type="module">
+    import { ArtRenderer } from './engine/renderer.js';
+
+    const canvas = document.getElementById('thumbCanvas');
+    const renderer = new ArtRenderer(canvas);
+    renderer.pause();
+
+    window.renderScene = (subjectId, styleId, paletteIdx = 0, ar = '9:16', t = 2000) => {
+      renderer.setAspectRatio(ar);
+      renderer.setSubject(subjectId);
+      renderer.setStyle(styleId);
+      renderer.setPaletteIndex(paletteIdx);
+      renderer.seek(t);
+      return canvas.toDataURL('image/jpeg', 0.92);
+    };
+
+    window.__READY__ = true;
+  </script>
+</body>
+</html>

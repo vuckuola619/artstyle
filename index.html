@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtStyle Studio — Procedural Generative Film Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-badge">PRO</div>
+        <div class="brand-text">
+          <h1>ArtStyle Studio</h1>
+          <span class="brand-sub">Procedural Generative Video Engine</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="https://github.com/vuckuola619/artstyle" target="_blank" class="btn btn-secondary btn-sm github-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          vuckuola619/artstyle
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="studio-layout">
+    <!-- Prompt Bar Hero -->
+    <section class="prompt-section">
+      <div class="prompt-box">
+        <div class="prompt-input-wrapper">
+          <span class="prompt-icon">✨</span>
+          <input type="text" id="promptInput" class="prompt-input" placeholder="Ketik prompt visual (misal: Komodo dragon berburu di pantai pasir merah muda...)" value="Komodo dragon stalking across volcanic island sand with active forked tongue">
+          <button id="surpriseBtn" class="btn btn-ghost btn-sm" title="Pilih Prompt Acak">🎲 Surprise</button>
+          <button id="generateBtn" class="btn btn-primary">
+            <span class="btn-text">Generate Scene</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <!-- Quick Preset Chips -->
+        <div class="preset-chips">
+          <span class="chips-label">Inspirasi:</span>
+          <button class="chip active" data-subject="komodo">🦎 Komodo Dragon</button>
+          <button class="chip" data-subject="orangutan">🦧 Orangutan Hutan</button>
+          <button class="chip" data-subject="bromo">🌋 Bromo Caldera</button>
+          <button class="chip" data-subject="borobudur">🏛️ Candi Borobudur</button>
+          <button class="chip" data-subject="phinisi">⛵ Perahu Phinisi</button>
+          <button class="chip" data-subject="garuda">🦅 Garuda Pancasila</button>
+          <button class="chip" data-subject="tarsier">👀 Tarsius Lucu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Columns -->
+    <div class="workspace-grid">
+      <!-- Left Panel: Style Selector & Parameters -->
+      <aside class="panel controls-panel">
+        <div class="panel-header">
+          <h2>Pilih Gaya Seni (Visual Style)</h2>
+          <span class="panel-subtitle">6 Aesthetic Engines Prosedural Murni</span>
+        </div>
+
+        <!-- Style Cards List -->
+        <div class="styles-grid" id="stylesList">
+          <!-- Style Card 1: Anthropic Algorithmic -->
+          <div class="style-card active" data-style="anthropic">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_anthropic.jpg" alt="Anthropic Art" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300&q=80'">
+              <span class="style-badge brand">Anthropic Spec</span>
+            </div>
+            <div class="style-meta">
+              <h3>Anthropic Algorithmic</h3>
+              <p class="style-tagline">3-Layer Vector-Ink Brand Art</p>
+              <p class="style-desc">Latar warna aksen, carrier gading organik (#FAF9F5), dan garis tegas near-black (#141413) berdefinisi tinggi.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #BCD1CA" title="Cactus"></span>
+                <span class="swatch" style="background: #CBCADB" title="Heather"></span>
+                <span class="swatch" style="background: #D97757" title="Clay"></span>
+                <span class="swatch" style="background: #6A9BCC" title="Sky"></span>
+                <span class="swatch" style="background: #E3DACC" title="Oat"></span>
+                <span class="swatch" style="background: #EBCECE" title="Coral"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Card 2: 19th Century Lithograph -->
+          <div class="style-card" data-style="lithograph">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_lithograph.jpg" alt="19th Lithograph" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80'">
+              <span class="style-badge classic">Etsa Abad 19</span>
+            </div>
+            <div class="style-meta">
+              <h3>19th C. Lithograph</h3>
+              <p class="style-tagline">Natural History Copperplate Engraving</p>
+              <p class="style-desc">Kertas gading antik (#FAF6EE), arsir halus cross-hatching, stippling kontur, dan tipografi ilmiah Latin.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #FAF6EE" title="Laid Parchment"></span>
+                <span class="swatch" style="background: #EFE5D2" title="Antique Tan"></span>
+                <span class="swatch" style="background: #241E19" title="Copperplate Ink"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Card 3: Cute Storybook & TikTok -->
+          <div class="style-card" data-style="storybook">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_storybook.jpg" alt="Cute Storybook" onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=300&q=80'">
+              <span class="style-badge cute">Lucuu & Lively</span>
+            </div>
+            <div class="style-meta">
+              <h3>Storybook & TikTok</h3>
+              <p class="style-tagline">Charming Illustrated Manuscript</p>
+              <p class="style-desc">Mata bulat berbinar, pipi merona pastel, awan gading berbayang halus, dan safe-zone TikTok.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #FEF6E4" title="Cozy Cream"></span>
+                <span class="swatch" style="background: #FF7878" title="Blush"></span>
+                <span class="swatch" style="background: #F9C74F" title="Sparkle"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Card 4: Japanese Ukiyo-e -->
+          <div class="style-card" data-style="ukiyo_e">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_ukiyo_e.jpg" alt="Ukiyo-e" onerror="this.src='https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=300&q=80'">
+              <span class="style-badge traditional">Moku-hanga</span>
+            </div>
+            <div class="style-meta">
+              <h3>Japanese Ukiyo-e</h3>
+              <p class="style-tagline">Woodblock Print & Sumi-e Outlines</p>
+              <p class="style-desc">Gradasi Bokashi Prussian blue & vermilion, kertas washi bertekstur, ombak bergelombang, dan cap stempel merah.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #1F3A52" title="Prussian Indigo"></span>
+                <span class="swatch" style="background: #C93B2B" title="Vermilion"></span>
+                <span class="swatch" style="background: #F5EEDC" title="Washi Paper"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Card 5: Technical Blueprint -->
+          <div class="style-card" data-style="blueprint">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_blueprint.jpg" alt="Blueprint" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300&q=80'">
+              <span class="style-badge tech">CAD Draft</span>
+            </div>
+            <div class="style-meta">
+              <h3>Blueprint & Cyanotype</h3>
+              <p class="style-tagline">Precision Engineering Schematics</p>
+              <p class="style-desc">Latar biru Prussian navy (#081C36), kisi grid milimeter cyan menyala (#00E5FF), dan anotasi ortografis.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #081C36" title="Prussian Blue"></span>
+                <span class="swatch" style="background: #00E5FF" title="Luminous Cyan"></span>
+                <span class="swatch" style="background: #E2F1F8" title="Dimension White"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Card 6: Monochrome Linocut -->
+          <div class="style-card" data-style="linocut">
+            <div class="style-thumb">
+              <img src="assets/thumbnails/thumb_linocut.jpg" alt="Linocut" onerror="this.src='https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=300&q=80'">
+              <span class="style-badge bold">Hand-Carved</span>
+            </div>
+            <div class="style-meta">
+              <h3>Monochrome Linocut</h3>
+              <p class="style-tagline">Relief Block Printing & Risograph</p>
+              <p class="style-desc">Cukil kayu kontras tinggi, tinta minyak hitam pekat (#121212), tepi chiseled, dan tekstur serat kertas alami.</p>
+              <div class="palette-preview">
+                <span class="swatch" style="background: #F4ECE1" title="Cream Block"></span>
+                <span class="swatch" style="background: #121212" title="Relief Ink"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Dials & Configurations -->
+        <div class="panel-section">
+          <h3>Konfigurasi Studio</h3>
+          
+          <div class="control-group">
+            <label>Rasio Aspek Layar:</label>
+            <div class="segmented-control" id="aspectRatioGroup">
+              <button class="segment active" data-ar="9:16">📱 9:16 TikTok</button>
+              <button class="segment" data-ar="16:9">🖥️ 16:9 Cinematic</button>
+              <button class="segment" data-ar="1:1">⏹️ 1:1 Square</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="paletteControlGroup">
+            <label>Palet Warna Aksen (Anthropic):</label>
+            <div class="palette-picker" id="palettePicker">
+              <button class="color-btn active" data-palette="0" style="background: #BCD1CA" title="Cactus"></button>
+              <button class="color-btn" data-palette="1" style="background: #CBCADB" title="Heather"></button>
+              <button class="color-btn" data-palette="2" style="background: #D97757" title="Clay"></button>
+              <button class="color-btn" data-palette="3" style="background: #6A9BCC" title="Sky"></button>
+              <button class="color-btn" data-palette="4" style="background: #E3DACC" title="Oat"></button>
+              <button class="color-btn" data-palette="5" style="background: #EBCECE" title="Coral"></button>
+              <button class="color-btn" data-palette="6" style="background: #C46686" title="Fig"></button>
+              <button class="color-btn" data-palette="7" style="background: #788C5D" title="Olive"></button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Canvas Player Stage & Exporter -->
+      <section class="panel stage-panel">
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="live-indicator">LIVE</span>
+            <h2 id="activeSceneTitle">Varanus komodoensis</h2>
+            <span class="scene-sub" id="activeSceneSub">Nusa Tenggara Timur, Indonesia</span>
+          </div>
+          <div class="stage-badges">
+            <span class="badge" id="activeStyleBadge">Anthropic Algorithmic</span>
+            <span class="badge" id="activeAspectBadge">9:16 (1080x1920)</span>
+          </div>
+        </div>
+
+        <!-- Interactive Canvas Stage Container -->
+        <div class="canvas-viewport" id="canvasViewport">
+          <div class="canvas-frame aspect-9-16" id="canvasFrame">
+            <canvas id="artCanvas" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+
+        <!-- Playback & Audio Controls -->
+        <div class="player-toolbar">
+          <div class="playback-controls">
+            <button id="playPauseBtn" class="btn btn-icon" title="Play/Pause">
+              <span id="playIcon">⏸️</span>
+            </button>
+            <button id="restartBtn" class="btn btn-icon" title="Ulangi dari Awal">
+              <span>⏮️</span>
+            </button>
+            <div class="timeline-container">
+              <input type="range" id="timeScrubber" min="0" max="60000" value="0" step="100" class="time-scrubber">
+              <div class="time-display">
+                <span id="currentTime">00:00</span> / <span id="totalTime">01:00</span>
+              </div>
+            </div>
+            <button id="audioToggleBtn" class="btn btn-icon" title="Audio Gamelan Synthesizer">
+              <span id="audioIcon">🔊</span>
+            </button>
+          </div>
+
+          <!-- Export Action Buttons -->
+          <div class="export-actions">
+            <button id="snapshotBtn" class="btn btn-secondary btn-sm" title="Unduh snapshot gambar beresolusi tinggi">
+              <span>📸 Snapshot PNG</span>
+            </button>
+            <button id="recordBtn" class="btn btn-accent btn-sm" title="Merekam video canvas ke WebM/MP4">
+              <span id="recordIcon">⏺️ Rekam Video</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Gallery & Examples Showcase Section -->
+    <section class="gallery-section">
+      <div class="section-title">
+        <h2>Koleksi Pratinjau & Contoh Hasil</h2>
+        <p>Jelajahi perbandingan berbagai objek dalam beragam gaya seni visual yang tajam dan berkarakter</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card" data-subject="komodo" data-style="anthropic">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_komodo_anthropic.jpg" alt="Komodo Anthropic" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300&q=80'">
+            <span class="card-pill">Anthropic 3-Layer</span>
+          </div>
+          <div class="card-body">
+            <h4>Komodo Dragon</h4>
+            <p>Siluet anatomi reptil berotot, lidah kuning bercabang aktif, cakar 5 jari di atas pasir vulkanik.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-subject="orangutan" data-style="storybook">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_orangutan_storybook.jpg" alt="Orangutan Storybook" onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=300&q=80'">
+            <span class="card-pill">Cute Storybook</span>
+          </div>
+          <div class="card-body">
+            <h4>Orangutan & Bayi</h4>
+            <p>Muka flange jantan dewasa arif, tangan menggenggam dahan ulin, dan bayi mungil berpipi menggemaskan.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-subject="bromo" data-style="lithograph">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_bromo_litho.jpg" alt="Bromo Lithograph" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&q=80'">
+            <span class="card-pill">19th C. Lithograph</span>
+          </div>
+          <div class="card-body">
+            <h4>Caldera Bromo & Batok</h4>
+            <p>32 alur erosi Gunung Batok, kepulan asap belerang vulkanik Bromo, dan puncak Semeru.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-subject="phinisi" data-style="ukiyo_e">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_phinisi_ukiyo.jpg" alt="Phinisi Ukiyo-e" onerror="this.src='https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=300&q=80'">
+            <span class="card-pill">Japanese Ukiyo-e</span>
+          </div>
+          <div class="card-body">
+            <h4>Phinisi Schooner</h4>
+            <p>7 layar sekunar Bugis terkembang gagah menembus ombak laut karst Raja Ampat bersama lumba-lumba.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-subject="borobudur" data-style="blueprint">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_borobudur_blueprint.jpg" alt="Borobudur Blueprint" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300&q=80'">
+            <span class="card-pill">Technical Blueprint</span>
+          </div>
+          <div class="card-body">
+            <h4>Mandala Borobudur</h4>
+            <p>Elevasi arsitektur stupa berongga belah ketupat, teras berundak andesit, dan Dhyani Buddha meditatif.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-subject="garuda" data-style="linocut">
+          <div class="card-media">
+            <img src="assets/thumbnails/example_garuda_linocut.jpg" alt="Garuda Linocut" onerror="this.src='https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=300&q=80'">
+            <span class="card-pill">Monochrome Linocut</span>
+          </div>
+          <div class="card-body">
+            <h4>Garuda Pancasila</h4>
+            <p>Cukil kayu relief heraldik kedaulatan dengan 17/8/19/45 helai bulu dan pita Bhinneka Tunggal Ika.</p>
+            <button class="btn btn-ghost btn-sm load-preset-btn">Muat di Studio →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>ArtStyle Studio — Pure Procedural Generative Video Engine &copy; 2026. Free & Open Source on <a href="https://github.com/vuckuola619/artstyle" target="_blank">GitHub</a>.</p>
+      <p class="footer-sub">Zero external media dependencies. 100% Canvas 2D vector math and Web Audio synthesis.</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
