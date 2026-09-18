@@ -1,53 +1,68 @@
-# ArtStyle Studio 🎨✨
+# ArtStyle Studio 🎬✨
 
-> **Procedural Generative Video & Art Engine with Multi-Style Aesthetics**  
+> **Social Media Video Content Generator (TikTok, Instagram Reels, YouTube Shorts)**  
 > 100% Pure Procedural (HTML5 Canvas 2D + Web Audio API). Zero external image or audio assets.
 
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Pure Procedural](https://img.shields.io/badge/engine-100%25%20pure%20procedural-orange.svg)]()
 [![Anthropic Brand Art](https://img.shields.io/badge/style-anthropic%20brand%20art-purple.svg)]()
+[![TikTok Safe Zone](https://img.shields.io/badge/format-tiktok%20safe%20zone-success.svg)]()
 
-![ArtStyle Studio Screenshot](assets/screenshot_studio.jpg)
+![ArtStyle Studio Interface](assets/screenshot_studio.jpg)
 
 ---
 
-## 🌟 Fitur Utama
+## 🌟 Fitur Utama Creator Studio
 
-1. **Prompt-to-Scene Synthesizer**: Ketik prompt bebas (misal: *"Komodo dragon stalking on beach"*, *"Orangutan mother on branch"*, *"Bromo sunrise with volcanic steam"*), engine akan mendeteksi subjek, gaya visual, dan palet warna secara otomatis.
-2. **Peningkatan Kejelasan Objek (High-Definition Silhouette & Anatomy)**: Menghilangkan keambiguan bentuk dengan menggambar kontur primer yang tajam, penanda anatomi presisi (cakar 5 jari, lidah bercabang, lekuk pipi flensa, detail stupa relief, 7 layar sekunar).
-3. **6 Pilihan Gaya Visual Unik**:
-   - **Anthropic Algorithmic Art**: Sistem resmi 3-layer Anthropic (warna aksen solid, carrier gading `#FAF9F5`, tinta tebal `#141413`).
-   - **19th Century Natural History Lithograph**: Etsa tembaga Franz Junghuhn / Ernst Haeckel di atas kertas gading kuno (`#FAF6EE`), arsir halus *cross-hatching*, dan anotasi ilmiah Latin.
-   - **Cute Storybook & TikTok Manuscript**: Karakter hidup menggemaskan dengan mata bulat berbinar, pipi merona pastel, dan layout *safe-zone* vertikal.
-   - **Japanese Ukiyo-e Woodblock**: Gradasi *Bokashi* Prussian blue dan vermilion, garis kaligrafi sumi-e, ombak meliuk, dan stempel cap merah (*Hanko*).
-   - **Technical Blueprint CAD & Cyanotype**: Latar biru Prussian navy (`#081C36`), kisi grid milimeter cyan (`#00E5FF`), dimensi pengukuran, dan tampilan ortografis teknis.
-   - **Monochrome Linocut & Woodcut**: Cukil kayu/linoleum relief kontras tinggi, tinta minyak hitam pekat (`#121212`), dan tekstur serat kertas alami.
-4. **Multi-Aspect Switcher**:
-   - **9:16 (TikTok / Reels / Shorts)** — 1080x1920
-   - **16:9 (Cinematic Widescreen)** — 1920x1080
-   - **1:1 (Square Feed)** — 1200x1200
-5. **Procedural Web Audio Synthesizer**: Iringan musik Gamelan Jawa (Gong Ageng 55Hz, Kenong/Kempul, Bonang Kotekan Slendro, dan Kendang) yang disintesis secara langsung secara real-time via Web Audio API tanpa sampel eksternal.
-6. **Built-in Exporter**:
-   - 📸 **Snapshot PNG**: Tangkap gambar frame resolusi tinggi dengan 1-klik.
-   - ⏺️ **Record Video**: Rekam animasi canvas langsung ke file WebM/MP4 di browser.
+1. **Prompt-to-Video Storyboard**:
+   - Ketik prompt/ide konten bebas (atau pilih template viral), sistem otomatis menyusun **4 adegan terstruktur**:
+     - **Scene 1 (Hook / 0-4s)**: Pertanyaan provokatif / fakta mengejutkan + camera zoom-in.
+     - **Scene 2 (Context & Lore / 4-12s)**: Penjelasan cerita mendalam dengan camera pan.
+     - **Scene 3 (Climax / 12-22s)**: Fitur unik objek (lidah naga bercabang, 32 alur Batok, 7 layar Bugis).
+     - **Scene 4 (CTA Outro / 22-30s)**: Ajakan komentar, like, dan follow akun.
+2. **Kinetic Captions Engine (TikTok Safe-Zone Compliant)**:
+   - Takarir dinamis kata-per-kata bergaya *karaoke highlight* (kuning neon `#FFE600` / putih).
+   - Penempatan presisi di dalam zona aman vertikal 9:16 (terbebas dari tombol Like/Comment di kanan dan caption akun di bawah).
+   - Dilengkapi garis panduan batas aman (*Safe Zone Overlay Guide*) yang bisa dinyalakan/dimatikan.
+3. **Pilihan Durasi & Format Media Sosial**:
+   - ⚡ **15 Detik**: Quick Hook / Viral Bite (3 adegan cepat)
+   - 🔥 **30 Detik**: Standard Explainer / Story (4 adegan lengkap)
+   - 📖 **60 Detik**: Deep-Dive Mini Documentary (6 adegan mendalam)
+   - **Rasio Layar**: 📱 9:16 (TikTok/Reels/Shorts), 📸 1:1 (Instagram Feed), 📺 16:9 (YouTube).
+4. **6 Pilihan Gaya Seni Visual Unik**:
+   - **Anthropic Algorithmic**: Sistem resmi 3-layer Anthropic (warna aksen solid, carrier gading `#FAF9F5`, tinta tebal `#141413`).
+   - **19th C. Natural History Lithograph**: Etsa tembaga Franz Junghuhn di atas kertas gading (`#FAF6EE`), fine cross-hatching, dan klasifikasi binomial Latin.
+   - **Cute Storybook & TikTok**: Karakter ceria menggemaskan (*cute lively personality*), pipi merona, dan awan gading.
+   - **Japanese Ukiyo-e Woodblock**: Gradasi *Bokashi* Prussian blue dan vermilion, kontur sumi-e, ombak meliuk, dan cap stempel merah (*Hanko*).
+   - **Technical Blueprint CAD**: Latar Prussian navy (`#081C36`), kisi grid milimeter cyan (`#00E5FF`), dan dimensi teknis.
+   - **Monochrome Linocut**: Cukil kayu relief kontras tinggi, tinta minyak hitam pekat (`#121212`), dan tekstur serat alami.
+5. **Auto-Generated Caption & Hashtags**:
+   - Otomatis membuatkan teks caption postingan dan rekomendasi hashtag viral siap salin (1-klik copy).
+6. **Dual Export Pipeline**:
+   - 🌐 **In-Browser Web Render**: Render video langsung di browser dengan animasi progress bar modal (0% - 100%).
+   - 💻 **High-Speed CLI Render**: Render video MP4 60fps berdefinisi tertinggi lewat terminal menggunakan FFmpeg.
 
 ---
 
 ## 🚀 Cara Menjalankan
 
-### Opsi 1: Static (Langsung di Browser)
-Cukup buka file `index.html` menggunakan browser modern (Chrome, Edge, Safari, Firefox). Atau jalankan dengan ekstensi *Live Server* di VSCode.
+### 1. Langsung di Browser (Client-Side SPA)
+Buka file `index.html` dengan browser modern (Chrome, Edge, Safari, Firefox).
 
-### Opsi 2: Python Local Server
+### 2. Jalankan Python Local Server
 ```bash
+cd artstyle
 python app.py
-# Buka di browser: http://localhost:8080
+# Buka http://localhost:8080
 ```
 
-### Opsi 3: Node.js
+### 3. Render Video via Terminal (CLI)
 ```bash
-npm install
-node -e "import('http').then(h => h.createServer((req,res) => import('fs').then(f => f.createReadStream('.'+req.url).pipe(res))).then(s => s.listen(8080, () => console.log('Running on http://localhost:8080'))))"
+# Render video 15 detik rasio 9:16 untuk TikTok:
+node render_cli.mjs --template komodo --style anthropic --dur 15 --ar 9:16 --out out/komodo_tiktok.mp4
+
+# Render video 30 detik tema Bromo gaya Lithograph:
+node render_cli.mjs --template bromo --style lithograph --dur 30 --ar 9:16 --out out/bromo_tiktok.mp4
 ```
 
 ---
@@ -56,23 +71,25 @@ node -e "import('http').then(h => h.createServer((req,res) => import('fs').then(
 
 ```
 artstyle/
-├── index.html                   # Antarmuka studio lengkap (Prompt bar, style cards, canvas player)
-├── style.css                    # Titanium dark glassmorphism styling
-├── app.js                       # Controller interaksi pengguna & playback
-├── app.py                       # Server lokal Python / Flask opsional
+├── index.html                   # Antarmuka Content Creator Studio lengkap
+├── style.css                    # Desain Titanium Glassmorphism & TikTok safe-zone overlays
+├── app.js                       # Controller: Story sequencing, preset loading, render modal
+├── app.py                       # Server lokal Python / Flask
+├── render_cli.mjs               # Script render MP4 headless via Chrome & FFmpeg
 ├── engine/
-│   ├── renderer.js              # Pipeline render Canvas 2D prosedural
-│   ├── styles.js                # Definisi 6 gaya seni (palet, carrier, stroke, shaders)
+│   ├── story_engine.js          # Multi-scene story composer & auto-scripting
+│   ├── captions.js              # Kinetic captions & TikTok safe-zone validator
+│   ├── renderer.js              # Canvas 2D engine dengan camera zoom/pan interpolation
+│   ├── recorder.js              # Exact-frame canvas recorder & progress modal
+│   ├── styles.js                # Definisi 6 gaya seni visual
 │   ├── subjects.js              # Generator vektor objek definisi tinggi
-│   ├── prompt_parser.js         # Semantic keyword matcher & scene composer
-│   ├── audio.js                 # Web Audio API procedural synthesizer
-│   └── recorder.js              # Perekam video in-browser & frame grabber
+│   └── audio.js                 # Web Audio API procedural synthesizer
 └── assets/
     ├── screenshot_studio.jpg    # Screenshot tampilan aplikasi
-    └── thumbnails/              # Thumbnail pratinjau untuk setiap gaya & preset
+    └── thumbnails/              # 12 Thumbnail pratinjau resolusi tinggi
 ```
 
 ---
 
 ## 📜 Lisensi
-MIT License © 2026. Bebas digunakan, dimodifikasi, dan didistribusikan.
+MIT License © 2026. Bebas digunakan untuk pembuatan konten edukasi, sejarah, budaya, dan hiburan.

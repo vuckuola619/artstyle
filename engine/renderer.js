@@ -1,10 +1,13 @@
 /**
  * ArtStyle Studio — Core Procedural Canvas 2D Renderer
- * Manages rendering pipeline, aspect ratios, animation loop, and styles.
+ * Supports both continuous single-scene playback and
+ * multi-scene narrative storylines with dynamic camera zoom/pan,
+ * kinetic subtitles, and TikTok safe zone validation.
  */
 
 import { STYLES } from './styles.js';
 import { SUBJECTS } from './subjects.js';
+import { captions } from './captions.js';
 
 export class ArtRenderer {
   constructor(canvas) {
@@ -18,6 +21,10 @@ export class ArtRenderer {
     this.paletteIdx = 0;
     this.customTitle = '';
     this.customSubtitle = '';
+
+    // Storyline Mode
+    this.currentStory = null;
+    this.showCaptions = true;
 
     // Playback State
     this.isPlaying = true;
@@ -51,7 +58,6 @@ export class ArtRenderer {
       this.logicalHeight = 1200;
     }
 
-    // Set internal canvas resolution
     this.canvas.width = this.logicalWidth;
     this.canvas.height = this.logicalHeight;
   }
@@ -84,6 +90,24 @@ export class ArtRenderer {
     this.renderFrame(this.time);
   }
 
+  setStory(story) {
+    this.currentStory = story;
+    if (story && story.subjectId && SUBJECTS[story.subjectId]) {
+      this.currentSubjectId = story.subjectId;
+    }
+    this.seek(0);
+  }
+
+  clearStory() {
+    this.currentStory = null;
+    this.renderFrame(this.time);
+  }
+
+  toggleCaptions(visible) {
+    this.showCaptions = visible;
+    this.renderFrame(this.time);
+  }
+
   start() {
     this.isPlaying = true;
     this.lastTimestamp = performance.now();
@@ -92,6 +116,13 @@ export class ArtRenderer {
       const dt = now - this.lastTimestamp;
       this.lastTimestamp = now;
       this.time += dt;
+
+      // Wrap around story duration if active
+      if (this.currentStory && this.currentStory.totalDurationMs) {
+        if (this.time >= this.currentStory.totalDurationMs) {
+          this.time = this.time % this.currentStory.totalDurationMs;
+        }
+      }
 
       this.renderFrame(this.time);
       this.animationFrameId = requestAnimationFrame(this.loop);
@@ -122,26 +153,76 @@ export class ArtRenderer {
 
     ctx.clearRect(0, 0, w, h);
 
-    // 1. Draw Style Background Layer
+    // 1. Determine Story Scene & Camera Transform
+    let currentScene = null;
+    let sceneProgress = 0;
+    let cameraZoom = 1.0;
+    let cameraPanX = 0;
+    let cameraPanY = 0;
+
+    if (this.currentStory && this.currentStory.scenes) {
+      const loopTime = t % this.currentStory.totalDurationMs;
+      for (const sc of this.currentStory.scenes) {
+        if (loopTime >= sc.startMs && loopTime < sc.endMs) {
+          currentScene = sc;
+          sceneProgress = (loopTime - sc.startMs) / sc.durationMs;
+          break;
+        }
+      }
+      if (!currentScene && this.currentStory.scenes.length > 0) {
+        currentScene = this.currentStory.scenes[this.currentStory.scenes.length - 1];
+        sceneProgress = 1.0;
+      }
+
+      if (currentScene && currentScene.camera) {
+        const ease = easeInOutCubic(sceneProgress);
+        const zStart = currentScene.camera.zoomStart || 1.0;
+        const zEnd = currentScene.camera.zoomEnd || 1.0;
+        cameraZoom = zStart + (zEnd - zStart) * ease;
+        cameraPanX = (currentScene.camera.panX || 0) * ease;
+        cameraPanY = (currentScene.camera.panY || 0) * ease;
+      }
+    }
+
+    // 2. Draw Style Background Layer (Static Full Frame)
     if (style.drawBackground) {
       style.drawBackground(ctx, w, h, t, this.paletteIdx);
     }
 
-    // 2. Draw Style Carrier Layer (if style uses one, e.g. Anthropic ivory blob)
+    // 3. Camera Context for Carrier & Subject
+    ctx.save();
+    ctx.translate(w * 0.5 + cameraPanX, h * 0.48 + cameraPanY);
+    ctx.scale(cameraZoom, cameraZoom);
+    ctx.translate(-w * 0.5, -h * 0.48);
+
+    // Draw Style Carrier Layer (e.g. Anthropic ivory blob)
     if (style.hasCarrierShape && style.drawCarrier) {
       style.drawCarrier(ctx, w, h, t, 1);
     }
 
-    // 3. Draw High-Definition Procedural Subject Layer
+    // Draw High-Definition Procedural Subject Layer
     if (subject.draw) {
       subject.draw(ctx, w, h, t, style);
     }
+    ctx.restore();
 
     // 4. Draw Typography & Border Decorations
-    const title = this.customTitle || subject.title || '';
+    const title = (currentScene ? currentScene.subtitle : null) || this.customTitle || subject.title || '';
     const subtitle = this.customSubtitle || subject.subtitle || '';
     if (style.drawDecoration) {
       style.drawDecoration(ctx, w, h, t, title, subtitle);
     }
+
+    // 5. Draw Kinetic Subtitles / Captions (TikTok Safe Zone)
+    if (this.showCaptions && currentScene && currentScene.text) {
+      captions.drawCaptions(ctx, w, h, currentScene.text, sceneProgress, this.currentStyleId);
+    }
+
+    // 6. Draw Safe Zone Guide Overlay (if active in preview mode)
+    captions.drawSafeZoneGuide(ctx, w, h, this.aspectRatio);
   }
+}
+
+function easeInOutCubic(x) {
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
